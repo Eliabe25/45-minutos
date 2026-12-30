@@ -1,8 +1,5 @@
 {
-  "appId": "br.liabe.instinto",
-  "appName": "Instinto Literário",
-  "webDir": "www",
-  "android": {
-    "allowMixedContent": false
-  }
+  "appId": "com.frases45.app",
+  "appName": "45 minutos de frase",
+  "webDir": "www"
 }
