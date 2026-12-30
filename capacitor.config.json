@@ -1,0 +1,8 @@
+{
+  "appId": "br.liabe.instinto",
+  "appName": "Instinto Literário",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

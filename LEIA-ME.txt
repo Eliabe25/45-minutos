@@ -1,0 +1,67 @@
+INSTINTO LITERARIO - PROJETO ANDROID (versao 1.5.0)
+
+O que e
+O mesmo Instinto Literario do Windows, embrulhado como app Android (APK).
+Funciona 100% offline. Voce NAO precisa instalar nada no PC: o GitHub monta
+o APK sozinho. Adaptado para toque (botoes maiores) e com o botao Exportar
+JSON funcionando no Android (abre a folha de compartilhar: Drive, Arquivos...).
+
+PARTE 1 - SUBIR NO GITHUB (uma vez so)
+1. Extraia TODO o conteudo deste ZIP numa pasta.
+2. Entre no github.com, clique no "+" (canto superior direito) > New repository.
+   Nome: instinto-literario. Marque "Private". Clique em Create repository.
+3. Na tela do repositorio novo, clique no link "uploading an existing file".
+4. Abra a pasta que voce extraiu, selecione TUDO que esta dentro (as pastas
+   .github, icon, keystore, www e os arquivos package.json, capacitor.config.json,
+   .gitignore e LEIA-ME.txt) e ARRASTE para a pagina do GitHub.
+   Espere terminar de carregar (o index.html tem ~24 MB, pode demorar).
+5. Role ate o fim e clique em "Commit changes".
+
+PARTE 2 - GERAR O APK
+1. Clique na aba "Actions" do repositorio. Se aparecer um botao verde
+   ("I understand my workflows, go ahead and enable them"), clique nele.
+2. O fluxo "Gerar APK" comeca sozinho ao subir os arquivos. Se nao comecou:
+   clique em "Gerar APK" na lista da esquerda > "Run workflow" > "Run workflow".
+3. Espere uns 5 a 10 minutos. Bolinha amarela = trabalhando; check verde = pronto.
+4. Clique na execucao pronta. No fim da pagina, em "Artifacts", clique em
+   "Instinto-APK". Baixa um ZIP; extraia e voce tera o arquivo app-debug.apk.
+
+PARTE 3 - INSTALAR NO TABLET
+1. Passe o app-debug.apk para o tablet (cabo USB, Google Drive, e-mail...).
+2. Toque no arquivo no tablet. O Android vai pedir para permitir instalar
+   apps desconhecidos desse aplicativo (Chrome, Arquivos...): autorize.
+3. Se o Play Protect avisar, toque em "Instalar mesmo assim".
+4. Abra o "Instinto Literario" na lista de apps.
+
+SEUS DADOS
+O app comeca vazio no tablet. Para trazer tudo do Windows:
+1. No Instinto do Windows: Configuracoes > Exportar JSON.
+2. Mande o arquivo .json para o tablet (Drive, e-mail...).
+3. No app do tablet: Configuracoes > Restaurar JSON e escolha o arquivo.
+Para fazer backup no tablet: Configuracoes > Exportar JSON. Vai abrir a folha
+de compartilhar do Android; escolha Drive, Arquivos ou outro destino.
+Ao restaurar, o app tambem tenta gerar uma copia de seguranca antes, entao a
+folha de compartilhar pode abrir: pode salvar ou voltar.
+Windows e tablet seguem separados: o que voce faz em um nao aparece no outro.
+
+ATUALIZAR NO FUTURO
+1. Exporte um backup no tablet.
+2. No GitHub, entre na pasta www, clique em "Add file" > "Upload files" e
+   arraste o novo index.html (o nome precisa ser index.html; ele substitui o
+   antigo). Clique em Commit changes.
+3. A aba Actions gera um APK novo. Baixe e instale POR CIMA do antigo.
+   Seus dados ficam, porque a chave de assinatura e sempre a mesma.
+NAO apague a pasta keystore do repositorio. Sem ela o Android recusa instalar
+por cima e voce teria que desinstalar (o que apaga os dados do app).
+
+SE ALGO DER ERRADO
+- Nao aparece a aba Actions ou o fluxo nao existe: a pasta .github pode nao
+  ter subido. No repositorio: Add file > Create new file, no nome digite
+  .github/workflows/gerar-apk.yml e cole o conteudo do arquivo de mesmo nome
+  que esta no ZIP. Commit.
+- Bolinha vermelha (erro): abra a execucao, clique no passo que ficou com X e
+  me mande o texto ou um print do final do log.
+- Limite do GitHub: arquivo enviado pelo navegador pode ter no maximo 25 MB.
+  O index.html tem ~24 MB. Se um dia passar disso, me avise.
+- Desinstalar o app apaga os dados dele. Exporte o backup antes.
+- O botao Voltar do Android fecha o app (o Instinto tem navegacao propria).
